@@ -3,14 +3,15 @@ package com.example.coffeemachine
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.gestures.snapping.SnapPosition
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -18,7 +19,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,8 +31,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.coffeemachine.Greetings
 import com.example.coffeemachine.ui.theme.CoffeeMachineTheme
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,13 +60,45 @@ fun MyApp(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Greetings(
-    modifier: Modifier = Modifier
-) {
+private fun Greetings(modifier: Modifier = Modifier) {
     val nombres: List<String> = listOf("Capuchino", "Café con leche", "Espresso", "Latte")
-    LazyColumn(modifier = modifier) {
-        items(items = nombres) { name ->
-            Greeting(name = name)
+    var texto by remember { mutableStateOf("") }
+
+    Column(
+        modifier = modifier.fillMaxSize()
+    ) {
+        // 1. La lista ocupa todo el espacio disponible arriba
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+        ) {
+            items(items = nombres) { name ->
+                Greeting(name = name)
+            }
+        }
+
+        // 2. Cuadro de texto y botón alineados en la parte inferior
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            OutlinedTextField(
+                value = texto,
+                onValueChange = { texto = it },
+                label = { Text("Monedero") },
+                singleLine = true,
+                modifier = Modifier.weight(1f) // Ocupa el ancho restante dejando espacio al botón
+            )
+
+            Button(
+                onClick = { /* Acción al pulsar el botón, ej: añadir saldo */ }
+            ) {
+                Text("Ingresar")
+            }
         }
     }
 }
@@ -128,13 +160,7 @@ private fun Greeting(name: String, modifier: Modifier = Modifier) {
             }
         }
     }
-    var texto by remember { mutableStateOf("") }
-    OutlinedTextField(
-        value = texto,
-        onValueChange = { texto = it },
-        label = { Text("Monedero") },
-        singleLine = true
-    )
+
 }
 
 
