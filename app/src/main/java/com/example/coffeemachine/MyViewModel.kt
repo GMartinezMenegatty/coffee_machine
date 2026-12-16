@@ -17,8 +17,7 @@ sealed class CoffeeMaquinaState {
 class MyViewModel : ViewModel() {
 
     var currentState by mutableStateOf<CoffeeMaquinaState>(
-        CoffeeMaquinaState.Idle
-    )
+        CoffeeMaquinaState.Idle)
         private set
 
     var saldo by mutableStateOf(0.0)
@@ -47,13 +46,11 @@ class MyViewModel : ViewModel() {
             CoffeeMaquinaState.Idle -> {
                 currentState = CoffeeMaquinaState.SelectCoffee
             }
-
             CoffeeMaquinaState.SelectCoffee -> {
 
                 val cafe = cafeSeleccionado
 
                 if (cafe.cantidad > 0 && saldo >= cafe.precio) {
-
                     saldo -= cafe.precio
                     cafe.cantidad--
 

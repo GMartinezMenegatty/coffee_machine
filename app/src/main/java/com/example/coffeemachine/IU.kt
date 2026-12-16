@@ -17,13 +17,11 @@ fun IU(model: MyViewModel) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
-    ) {
+            .padding(16.dp)) {
 
         Text(
             text = "MÁQUINA DE CAFÉ",
-            style = MaterialTheme.typography.headlineMedium
-        )
+            style = MaterialTheme.typography.headlineMedium)
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -33,15 +31,13 @@ fun IU(model: MyViewModel) {
             value = texto,
             onValueChange = { texto = it },
             label = { Text("Introducir dinero") },
-            singleLine = true
-        )
+            singleLine = true)
 
         Button(
             onClick = {
                 model.ingresarDinero(texto.toDoubleOrNull() ?: 0.0)
                 texto = ""
-            }
-        ) {
+            }) {
             Text("Ingresar")
         }
 
@@ -49,12 +45,10 @@ fun IU(model: MyViewModel) {
 
         Text(
             text = "Selecciona tu café",
-            style = MaterialTheme.typography.titleLarge
-        )
+            style = MaterialTheme.typography.titleLarge)
 
         LazyColumn(
-            modifier = Modifier.weight(1f)
-        ) {
+            modifier = Modifier.weight(1f)) {
             items(Datos.values().toList()) { cafe ->
 
                 Button(
@@ -65,9 +59,7 @@ fun IU(model: MyViewModel) {
                         .fillMaxWidth()
                         .padding(vertical = 4.dp)
                 ) {
-                    Text(
-                        "${cafe.nombre} - ${cafe.precio} € (${cafe.cantidad} disponibles)"
-                    )
+                    Text("${cafe.nombre} - ${cafe.precio} € (${cafe.cantidad} disponibles)")
                 }
             }
         }
